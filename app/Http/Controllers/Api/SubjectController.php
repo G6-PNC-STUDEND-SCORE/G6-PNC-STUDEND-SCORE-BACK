@@ -75,10 +75,15 @@ class SubjectController extends Controller
         $subject = Subject::create([
             'subject_code' => $request->subject_code ?: $this->generateSubjectCode($request->name),
             'name'       => $request->name,
+            'class'      => $request->class ?? '',
             'credits'    => $request->credits,
             'description'=> $request->description,
             'department_id' => $request->department_id,
             'status'     => $request->status ?? 'Active',
+            'quiz_weight' => $request->quiz_weight ?? 20,
+            'assignment_weight' => $request->assignment_weight ?? 10,
+            'midterm_weight' => $request->midterm_weight ?? 30,
+            'final_weight' => $request->final_weight ?? 40,
         ]);
 
         if ($request->has('teacher_ids')) {
@@ -150,6 +155,7 @@ class SubjectController extends Controller
     public function destroy(Subject $subject): JsonResponse
     {
         $subject->delete();
+
         return response()->json([
             'success' => true,
             'message' => 'Subject deleted successfully',

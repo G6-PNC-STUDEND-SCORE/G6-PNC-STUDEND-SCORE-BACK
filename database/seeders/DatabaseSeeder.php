@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             EmailDomainRuleSeeder::class,
             PermissionSeeder::class,
             TeacherSeeder::class,
+            ClassSeeder::class,
             SubjectSeeder::class,
             AssessmentTypeSeeder::class,
             StudentSeeder::class,
