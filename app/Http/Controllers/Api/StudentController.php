@@ -37,7 +37,8 @@ class StudentController extends Controller
             // this student forever": once StudentImportService's global dedup (matching by
             // student_id_number, then name+generation) is in place, an imported student IS
             // a real student and belongs in this list like any other.
-            $query->whereHas('enrollments', fn ($e) => $e->where('status', 'enrolled'));
+            // Do not require subject enrollments here. New students must appear
+            // immediately, before they have been enrolled in any subjects.
         }
 
         $students = $query->get();
