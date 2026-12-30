@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('classes') || !Schema::hasColumn('classes', 'teacher_id')) {
+            return;
+        }
+
         Schema::table('classes', function (Blueprint $table) {
             $table->foreignId('teacher_id')->nullable()->change();
         });
@@ -15,6 +19,10 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (!Schema::hasTable('classes') || !Schema::hasColumn('classes', 'teacher_id')) {
+            return;
+        }
+
         Schema::table('classes', function (Blueprint $table) {
             $table->foreignId('teacher_id')->nullable(false)->change();
         });

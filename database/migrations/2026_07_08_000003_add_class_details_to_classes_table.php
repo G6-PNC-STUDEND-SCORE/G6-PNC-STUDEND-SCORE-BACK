@@ -8,11 +8,16 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // The classes table is created by a later migration on a fresh install.
+        if (!Schema::hasTable('classes')) {
+            return;
+        }
+
         Schema::table('classes', function (Blueprint $table) {
-            $table->string('generation')->after('teacher_id');
-            $table->string('room')->after('generation');
-            $table->integer('students')->default(0)->after('room');
-            $table->string('status')->default('Active')->after('students');
+            if (!Schema::hasColumn('classes', 'generation')) $table->string('generation')->nullable();
+            if (!Schema::hasColumn('classes', 'room')) $table->string('room')->nullable();
+            if (!Schema::hasColumn('classes', 'students')) $table->integer('students')->default(0);
+            if (!Schema::hasColumn('classes', 'status')) $table->string('status')->default('Active');
         });
     }
 

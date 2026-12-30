@@ -9,6 +9,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('classes') || !Schema::hasColumn('classes', 'generation')) {
+            return;
+        }
+
         // Update existing generation values
         \DB::table('classes')
             ->where('generation', 'Grade 10')
@@ -25,6 +29,10 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (!Schema::hasTable('classes') || !Schema::hasColumn('classes', 'generation')) {
+            return;
+        }
+
         // Revert back to original values
         \DB::table('classes')
             ->where('generation', '2025')

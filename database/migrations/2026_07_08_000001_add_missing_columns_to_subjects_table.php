@@ -8,6 +8,13 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // This migration predates the migration that creates `subjects` on a
+        // clean install. Let the create migration run first; later migrations
+        // handle the additional subject fields.
+        if (!Schema::hasTable('subjects')) {
+            return;
+        }
+
         Schema::table('subjects', function (Blueprint $table) {
             if (!Schema::hasColumn('subjects', 'code')) {
                 $table->string('code')->nullable()->after('name');
@@ -47,8 +54,19 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (!Schema::hasTable('subjects')) {
+            return;
+        }
+
         Schema::table('subjects', function (Blueprint $table) {
-            $table->dropColumn(['code', 'teacher', 'class', 'credits', 'status', 'image']);
+            $columns = array_values(array_filter(
+                ['code', 'teacher', 'class', 'credits', 'status', 'image'],
+                fn (string $column): bool => Schema::hasColumn('subjects', $column)
+            ));
+
+            if ($columns !== []) {
+                $table->dropColumn($columns);
+            }
         });
     }
 };
