@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class SchoolClass extends Model
 {
     use SoftDeletes;
-
     protected $table = 'classes';
 
     protected $fillable = [
@@ -19,6 +18,7 @@ class SchoolClass extends Model
         'generation_id',
         'description',
         'is_active',
+        'room',
     ];
 
     protected function casts(): array

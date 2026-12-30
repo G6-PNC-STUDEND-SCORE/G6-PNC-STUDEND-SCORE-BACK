@@ -13,12 +13,14 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UsersSeeder::class,
+            EmailDomainRuleSeeder::class,
             PermissionSeeder::class,
             TeacherSeeder::class,
             ClassSeeder::class,
             SubjectSeeder::class,
             AssessmentTypeSeeder::class,
             StudentSeeder::class,
+            SubjectTermSeeder::class,
         ]);
     }
 }

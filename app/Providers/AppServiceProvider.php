@@ -2,12 +2,14 @@
 
 namespace App\Providers;
 
+use App\Models\RBAC\Role;
 use App\Models\SchoolClass;
 use App\Models\Score;
 use App\Models\Student;
 use App\Models\Subject;
 use App\Models\Teacher;
 use App\Models\User;
+use App\Observers\RoleObserver;
 use App\Observers\SchoolClassObserver;
 use App\Observers\ScoreObserver;
 use App\Observers\StudentObserver;
@@ -15,6 +17,8 @@ use App\Observers\SubjectObserver;
 use App\Observers\TeacherObserver;
 use App\Observers\UserObserver;
 use App\Services\ActivityLogService;
+use App\Services\Auth\GoogleClientIdTokenVerifier;
+use App\Services\Auth\GoogleIdTokenVerifierInterface;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -29,6 +33,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(ActivityLogService::class, function () {
             return new ActivityLogService();
         });
+
+        $this->app->bind(GoogleIdTokenVerifierInterface::class, GoogleClientIdTokenVerifier::class);
     }
 
     /**
@@ -44,5 +50,6 @@ class AppServiceProvider extends ServiceProvider
         Subject::observe(SubjectObserver::class);
         Score::observe(ScoreObserver::class);
         User::observe(UserObserver::class);
+        Role::observe(RoleObserver::class);
     }
 }
